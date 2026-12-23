@@ -1,0 +1,194 @@
+[
+  {
+    "id": "columbia",
+    "name": "Columbia Glacier",
+    "region": "Alaska",
+    "point": [
+      -147.12,
+      61.14
+    ],
+    "rgi": "01",
+    "source": "https://science.nasa.gov/earth/earth-observatory/world-of-change/columbia-glacier/",
+    "past": "NASA’s Landsat archive follows more than 20 km of Main Branch retreat since the 1980s."
+  },
+  {
+    "id": "mendenhall",
+    "name": "Mendenhall Glacier",
+    "region": "Alaska",
+    "point": [
+      -134.54,
+      58.45
+    ],
+    "rgi": "01",
+    "source": "https://science.nasa.gov/earth/earth-observatory/alaskas-mendenhall-glacier-151682/",
+    "past": "Landsat documents a retreating front near Juneau and the changing lake below it."
+  },
+  {
+    "id": "hubbard",
+    "name": "Hubbard Glacier",
+    "region": "Alaska",
+    "point": [
+      -139.51,
+      60.03
+    ],
+    "rgi": "01"
+  },
+  {
+    "id": "taku",
+    "name": "Taku Glacier",
+    "region": "Alaska",
+    "point": [
+      -134.04,
+      58.44
+    ],
+    "rgi": "01"
+  },
+  {
+    "id": "athabasca",
+    "name": "Athabasca Glacier",
+    "region": "Canadian Rockies",
+    "point": [
+      -117.24,
+      52.18
+    ],
+    "rgi": "02"
+  },
+  {
+    "id": "jakobshavn",
+    "name": "Jakobshavn Isbræ",
+    "region": "West Greenland",
+    "point": [
+      -49.7,
+      69.15
+    ],
+    "rgi": null,
+    "source": "https://science.nasa.gov/earth/earth-observatory/major-greenland-glacier-is-growing-145185/",
+    "past": "Ocean cooling coincided with an interruption in retreat. The NASA article describes that specific episode."
+  },
+  {
+    "id": "helheim",
+    "name": "Helheim Glacier",
+    "region": "East Greenland",
+    "point": [
+      -38.28,
+      66.38
+    ],
+    "rgi": null
+  },
+  {
+    "id": "breidamerkurjokull",
+    "name": "Breiðamerkurjökull",
+    "region": "Iceland",
+    "point": [
+      -16.43,
+      64.1
+    ],
+    "rgi": "06"
+  },
+  {
+    "id": "aletsch",
+    "name": "Great Aletsch Glacier",
+    "region": "Swiss Alps",
+    "point": [
+      8.03,
+      46.48
+    ],
+    "rgi": "11",
+    "source": "https://whc.unesco.org/en/list/1037/",
+    "past": "This glacier lies in the Jungfrau-Aletsch World Heritage area."
+  },
+  {
+    "id": "mer-de-glace",
+    "name": "Mer de Glace",
+    "region": "French Alps",
+    "point": [
+      6.94,
+      45.92
+    ],
+    "rgi": "11"
+  },
+  {
+    "id": "gangotri",
+    "name": "Gangotri Glacier",
+    "region": "Indian Himalaya",
+    "point": [
+      79.12,
+      30.84
+    ],
+    "rgi": "14",
+    "source": "https://science.nasa.gov/earth/earth-observatory/retreat-of-the-gangotri-glacier-4594/",
+    "past": "NASA’s historical map compares the surveyed glacier front across several periods."
+  },
+  {
+    "id": "khumbu",
+    "name": "Khumbu Glacier",
+    "region": "Nepal Himalaya",
+    "point": [
+      86.85,
+      27.99
+    ],
+    "rgi": "15"
+  },
+  {
+    "id": "perito-moreno",
+    "name": "Perito Moreno Glacier",
+    "region": "Argentine Patagonia",
+    "point": [
+      -73.15,
+      -50.5
+    ],
+    "rgi": "17"
+  },
+  {
+    "id": "grey",
+    "name": "Grey Glacier",
+    "region": "Chilean Patagonia",
+    "point": [
+      -73.2,
+      -50.96
+    ],
+    "rgi": "17"
+  },
+  {
+    "id": "tasman",
+    "name": "Tasman Glacier",
+    "region": "New Zealand",
+    "point": [
+      170.19,
+      -43.64
+    ],
+    "rgi": "18"
+  },
+  {
+    "id": "fox",
+    "name": "Fox Glacier / Te Moeka o Tuawe",
+    "region": "New Zealand",
+    "point": [
+      170.09,
+      -43.5
+    ],
+    "rgi": "18"
+  },
+  {
+    "id": "pine",
+    "name": "Pine Island Glacier",
+    "region": "West Antarctica",
+    "point": [
+      -100.3,
+      -75.2
+    ],
+    "rgi": null,
+    "source": "https://science.nasa.gov/earth/earth-observatory/the-wide-view-of-a-shrinking-glacier-retreat-at-pine-island/",
+    "past": "Satellite images document several major calving events and retreat of the floating ice front."
+  },
+  {
+    "id": "thwaites",
+    "name": "Thwaites Glacier",
+    "region": "West Antarctica",
+    "point": [
+      -106.75,
+      -75.35
+    ],
+    "rgi": null
+  }
+]

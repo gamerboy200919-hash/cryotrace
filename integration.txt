@@ -1,0 +1,42 @@
+Archived prototype integration notes. See README.md for the current PHP app.
+
+Open CryoTrace.html in a browser for a quick preview. Serve dist/ with any static HTTP server when editing the source or connecting a local backend.
+There is no frontend build step. Imagery loads from NASA Earth Observatory.
+
+1. Expose an HTTPS JSON endpoint (for example, POST /api/analyze).
+2. If the endpoint is on a different origin, handle OPTIONS and allow the
+   CryoTrace origin, POST, and the Content-Type header in the CORS response.
+   During development, serve dist/ over localhost and allow that origin.
+   The standalone file runs on a file origin. Use a local HTTP server for API testing.
+3. In CryoTrace, open Analysis > Model settings, paste the full endpoint, and run.
+   Use Export scene pair for a real request fixture.
+
+Request example:
+{
+  "schemaVersion": "1.0",
+  "glacier": {
+    "id": "columbia-alaska",
+    "name": "Columbia Glacier",
+    "coordinates": { "lat": 61.14, "lon": -147.12 }
+  },
+  "before": { "year": 1986, "acquiredOn": "1986-07-28", "sensor": "Landsat 5 TM", "imageUrl": "https://...", "sourceUrl": "https://..." },
+  "after": { "year": 2024, "acquiredOn": "2024-08-05", "sensor": "Landsat 8 OLI", "imageUrl": "https://...", "sourceUrl": "https://..." },
+  "question": "Describe the visible change in the glacier front and exposed rock."
+}
+
+Response example:
+{
+  "summary": "The main ice front appears farther inland in the later scene.",
+  "observations": ["Dark water occupies more of the fjord near the earlier ice front."],
+  "limitations": "The visual comparison does not quantify terminus displacement.",
+  "sources": [{ "label": "NASA Earth Observatory", "url": "https://science.nasa.gov/earth/earth-observatory/world-of-change/columbia-glacier/" }]
+}
+
+Only summary is required. Other response fields are optional.
+The request is cancelled if the scene pair or model settings change.
+The browser sends no credentials and stops waiting after 35 seconds.
+Keep model provider secrets on the backend. For live glacier measurement,
+return values backed by calibrated, georeferenced data and a documented method.
+The current image catalog is in app.js. Its Landsat illustrations are for
+visual comparison. To use NISAR, supply the correct scene URLs, product
+metadata, and a shared map projection or matching pre-rendered views.

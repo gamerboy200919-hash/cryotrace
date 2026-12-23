@@ -1,4 +1,8 @@
-CryoTrace model integration
+Archived standalone prototype — model integration
+
+For the current web app, follow README.md. The PHP API receives scene years
+at POST /api/index.php?route=analyze and resolves the images on the server.
+The instructions below apply to the original standalone prototype.
 
 Open index.html in a browser for a quick preview. Serve the extracted folder with any static HTTP server when connecting a local backend. To host it, upload index.html to the site document root.
 There is no frontend build step. The site uses NASA Landsat imagery and a separate NISAR catalog search. The model endpoint receives the Landsat scene pair.

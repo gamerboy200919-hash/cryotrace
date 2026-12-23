@@ -140,16 +140,42 @@ dialog{background:#211b18;border-color:#86553f}
 @media (max-width:650px){.shell{width:calc(100% - 32px)}.nav{height:57px}.hero-inner{height:622px}.hero-copy{padding-top:45px}.hero h1{font-size:clamp(40px,9.4vw,60px);margin-top:15px}.hero-copy p{max-width:37ch}.hero-photo{inset:39% -25% -3%;background-position:51% center}.hero-device{width:160px;right:2%;bottom:9%;padding:12px 9px 8px;border-radius:20px;gap:7px}.hero-caption{bottom:18px;padding:6px 10px}.hero-caption strong{font-size:13px}.hero-caption small{font-size:8px}.swath{letter-spacing:.03em}.fact-band{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:34px}.fact-band>div:first-child{grid-column:1/-1}.fact{padding:14px}.radar-grid{grid-template-columns:1fr}.radar-feature figcaption,.radar-catalog{padding:16px}.section-head h2{font-size:clamp(34px,8.5vw,52px)}}
 @media(prefers-reduced-motion:reduce){.hero-device{opacity:1}}
 
+.judging{border-bottom:1px solid var(--line);background:#191715}
+.judging-row{display:flex;align-items:center;gap:24px;padding-block:26px;flex-wrap:wrap}
+.judging-score{font:600 34px/1 var(--display);color:var(--accent);letter-spacing:-.04em}
+.judging-score small{font-size:19px;color:var(--muted)}
+.judging-copy{flex:1 1 320px}
+.judging h2{font:600 18px/1.4 var(--display);letter-spacing:-.02em}
+.judging p,.judging summary{font-size:14px;line-height:1.6}
+.judging p{color:var(--muted);margin:4px 0}
+.judging summary{color:#ffac88;cursor:pointer;width:fit-content}
+.judging summary:hover{text-decoration:underline}
+.judging details img{display:block;width:100%;margin-top:16px;border-radius:6px}
+.judging .secondary{display:inline-flex;align-items:center;gap:10px;padding:12px 18px}
+@media(max-width:650px){
+  .judging-row{gap:14px}
+  .judging-copy,.judging .secondary{flex-basis:100%;justify-content:center}
+}
+
 </style>
 
+<script>
+  const priorPage = {"#about":"/atlas-home.html#about","#measure":"/observatory.html#measure","#radar":"/observatory.html#radar"};
+  if (priorPage[location.hash]) location.replace(priorPage[location.hash]);
+</script>
+<link rel="stylesheet" href="/slide-trace/nisar-analysis.css?v=3">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script defer src="/slide-trace/nisar-analysis.js?v=3"></script>
+<meta name="ai-assistance" content="ChatGPT assisted with ideation, code, debugging and documentation. Cryo AI generates explanatory responses. Radar observations and derived numeric results come from satellite data and numerical processing.">
 </head>
 <body>
 <a class="skip" href="#observatory">Skip to the observatory</a>
 <header class="top">
   <div class="shell nav">
     <a href="#top" class="brand" aria-label="CryoTrace home"><span class="mark" aria-hidden="true">❄</span>Cryo<span>Trace</span></a>
-    <nav aria-label="Main navigation"><a href="#observatory">Observatory</a><a href="#radar">NISAR radar</a><a href="#analysis">Analysis</a><a href="#sources">Data sources</a></nav>
-    <a class="nav-action" href="#observatory">Launch explorer <span aria-hidden="true">↗</span></a>
+    <nav aria-label="Main navigation"><a href="#observatory">Observatory</a><a href="#nisar-analysis">NISAR radar</a><a href="#analysis">Analysis</a><a href="#sources">Data sources</a></nav>
+    <a class="nav-action" href="/atlas-home.html" target="_blank" rel="noopener" aria-label="Atlas Launcher (opens in a new tab)">Atlas Launcher <span aria-hidden="true">↗</span></a>
   </div>
 </header>
 <main id="top">
@@ -163,7 +189,7 @@ dialog{background:#211b18;border-color:#86553f}
         <div class="eyebrow"><span class="dash"></span> Satellite glacier observatory</div>
         <h1 id="hero-title">See the ice change<span class="hero-dots" aria-hidden="true"><i></i><i></i></span></h1>
         <p>Trace an Alaskan glacier through decades of satellite imagery and look for recent radar acquisitions in NASA Earthdata.</p>
-        <div class="actions"><a class="primary" href="#observatory">Compare scenes <span aria-hidden="true">↗</span></a><a class="secondary" href="#radar">Explore NISAR <span aria-hidden="true">↘</span></a></div>
+        <div class="actions"><a class="primary" href="#observatory">Compare scenes <span aria-hidden="true">↗</span></a><a class="secondary" href="#nisar-analysis">Explore NISAR <span aria-hidden="true">↘</span></a></div>
       </div>
       <div class="hero-device" aria-label="Quick satellite preview">
         <div class="device-top"><span>CryoTrace</span><span class="device-light" title="Historical satellite archive"></span></div>
@@ -177,6 +203,24 @@ dialog{background:#211b18;border-color:#86553f}
     <div class="hero-footer"><div class="shell swath"><span><i></i> COLUMBIA BAY, ALASKA</span><span>LANDSAT ARCHIVE <b>1986–2024</b></span><span>NASA EARTH OBSERVATORY / USGS</span></div></div>
   </section>
 
+  <section class="judging" aria-labelledby="judging-title">
+    <div class="shell judging-row">
+      <div class="judging-score">5 <small>/ 5</small></div>
+      <div class="judging-copy">
+        <h2 id="judging-title">NASA Space Apps Challenge · Houston 2026</h2>
+        <p>Houston’s local judge rated Team SOLEC’s CryoTrace <strong>Exemplary</strong>, awarding full marks in all five categories.</p>
+        <details>
+          <summary>View judging excerpt</summary>
+          <p>“Fast, visually stunning live web observatory backed by 9 NASA Earthdata/NISAR/Landsat sources.”</p>
+          <a href="/houston-criteria.png" target="_blank" rel="noopener">
+            <img loading="lazy" src="/houston-criteria.png" alt="Open full-size scoring excerpt. Impact, creativity, validity, relevance and presentation each received 5 out of 5.">
+          </a>
+        </details>
+      </div>
+      <a class="secondary" href="https://github.com/gamerboy200919-hash/cryotrace" target="_blank" rel="noopener">Open source on GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
   <section class="shell fact-band" aria-label="Columbia Glacier context">
     <div><span class="eyebrow"><span class="dash"></span> The Columbia record</span><h2>Decades of retreat.<br>One place to <em>see it.</em></h2></div>
     <a class="fact panel" href="https://science.nasa.gov/earth/earth-observatory/alaskas-iconic-columbia-glacier-still-retreats-153291/" target="_blank" rel="noopener"><strong>&gt;20 <small>km</small></strong><span>Retreat since the 1980s, reported by NASA Earth Observatory ↗</span></a>
@@ -186,11 +230,11 @@ dialog{background:#211b18;border-color:#86553f}
 
   <section class="shell section" id="observatory" aria-labelledby="obs-title">
     <div class="section-head">
-      <div><div class="eyebrow"><span class="dash"></span> SATELLITE EXPLORER</div><h2 id="obs-title">Columbia Glacier</h2><p>Move the divider to compare the same glacier across two years.</p></div>
-      <div class="data-tag"><i></i> Landsat optical archive</div>
+      <div><div class="eyebrow"><span class="dash"></span> SATELLITE EXPLORER</div><h2 id="obs-title">Columbia Glacier</h2><p id="explorer-description">Move the divider to compare the same glacier across two years.</p></div>
+      <div class="data-tag"><i></i><span id="explorer-source">Landsat optical archive</span></div>
     </div>
     <div class="workspace">
-      <article class="panel scene-panel" aria-label="Glacier image comparison">
+      <article id="explorer-optical" class="panel scene-panel" aria-label="Glacier image comparison">
         <div class="toolbar">
           <div class="modes" role="group" aria-label="Image display mode">
             <button data-mode="compare" aria-pressed="true">◫ <span>Compare</span></button><button data-mode="before" aria-pressed="false">Earlier</button><button data-mode="after" aria-pressed="false">Later</button>
@@ -214,24 +258,156 @@ dialog{background:#211b18;border-color:#86553f}
         </div>
       </article>
 
+      <article id="explorer-landsat" class="panel scene-panel" aria-label="Landsat optical image comparison" hidden>
+        <div class="toolbar"><strong>Landsat false-color comparison</strong></div>
+        <div id="explorer-landsat-scene" class="scene" data-mode="compare">
+          <div class="layer later"><img id="explorer-landsat-after" alt=""></div>
+          <div class="layer earlier"><img id="explorer-landsat-before" alt=""></div>
+          <span class="scene-label left"><small>EARLIER</small><strong id="explorer-landsat-before-date"></strong></span>
+          <span class="scene-label right"><small>LATER</small><strong id="explorer-landsat-after-date"></strong></span>
+          <div class="divider" aria-hidden="true"><span>‹ ›</span></div>
+          <input type="range" id="explorer-landsat-wipe" min="0" max="100" value="50" aria-label="Earlier Landsat image coverage">
+          <span class="scene-credit">SWIR · NIR · GREEN</span>
+        </div>
+        <div class="explorer-radar-note" id="explorer-landsat-credit"></div>
+      </article>
+      <article id="explorer-empty" class="panel explorer-radar-note" hidden>
+        <p id="explorer-message" role="status"></p>
+      </article>
+
       <aside class="panel details" aria-labelledby="selection-title">
         <div class="eyebrow"><span class="dash"></span> SCENE PAIR</div><h3 id="selection-title">Set your comparison</h3>
+        <div class="date-fields explorer-controls">
+          <label>Glacier<select id="explorer-site"><option value="columbia">Columbia Glacier</option></select></label>
+          <button type="button" class="secondary" id="explorer-sync" disabled>Sync with NISAR</button>
+          <button type="button" class="secondary" id="explorer-seasonal" hidden>Show seasonal comparison</button>
+          <p id="explorer-status" role="status"></p><p id="guide-pick-status" role="status" hidden>Click a feature in the image to compare that spot in both scenes. Press Escape to cancel.</p>
+        </div>
+        <div id="explorer-optical-controls">
         <div class="date-fields"><label>Earlier scene<select id="before-select"></select></label><label>Later scene<select id="after-select"></select></label></div>
         <div class="key"><strong>Reading the image</strong><span><i style="--swatch:#81d8ed"></i> Snow and ice</span><span><i style="--swatch:#234c75"></i> Open water</span><span><i style="--swatch:#aa8666"></i> Exposed bedrock</span><span><i style="--swatch:#5d7c55"></i> Vegetation</span></div>
-        <a class="primary full" href="#analysis">Analyze this pair <span aria-hidden="true">↘</span></a>
+        <a class="primary full" href="#landsat-analysis">Inspect this Landsat pair <span aria-hidden="true">↘</span></a>
+        </div>
+        <a class="secondary full" id="explorer-optical-guide" href="#landsat-analysis" hidden>Inspect this Landsat pair ↘</a>
+        <a class="secondary full" id="explorer-map-link" href="#nisar-analysis" hidden>Open NISAR map ↗</a>
       </aside>
+    </div>
+      <section class="section lab landsat-tools" id="landsat-analysis" aria-labelledby="landsat-analysis-title">
+    <div class="section-head"><div><div class="eyebrow"><span class="dash"></span> ANALYSIS LAB</div><h2 id="landsat-analysis-title">Columbia Glacier Landsat viewing guide</h2><p>Compare the current scene pair and inspect the same part of each image.</p></div></div>
+    <div class="lab-grid">
+      <div class="panel lab-panel">
+        <div class="lab-top"><h3>Current Landsat pair</h3><span class="data-tag"><i></i> Cryo AI</span></div>
+        <div class="pair" id="pair-summary">Columbia Glacier · 1986 → 2024</div>
+        <div class="date-fields">
+          <label>What are you looking at?
+            <select id="guide-topic">
+              <option value="context">Glacier and scene dates</option>
+              <option value="front">Ice front and open water</option>
+              <option value="land">Exposed ground and vegetation</option>
+              <option value="quality">Cloud, snow and lighting</option>
+            </select>
+          </label>
+        </div>
+        <div class="lab-actions">
+          <button class="primary" id="guide-spot" type="button">Pick a spot on the image</button>
+          <button class="secondary" id="export" type="button">Export scene pair</button>
+        </div>
+        <form id="analysis-form">
+          <label for="question">Ask Cryo AI about these scenes</label>
+          <textarea maxlength="1000" id="question" rows="3" placeholder="What differences are visible near the ice front?"></textarea>
+          <div class="lab-actions"><button class="secondary" id="run" type="submit">Ask Cryo AI</button></div>
+        </form>
+      </div>
+      <div class="panel result" aria-labelledby="result-title">
+        <div class="lab-top"><h3 id="result-title">Viewing guidance</h3><span id="result-kind" class="mono"></span></div>
+        <div id="result-body" aria-live="polite"></div>
+        <div id="guide-crops" hidden>
+          <div class="guide-axes">
+            <label>Horizontal position <input id="guide-x" type="range" min="0" max="100" value="50"></label>
+            <label>Vertical position <input id="guide-y" type="range" min="0" max="100" value="50"></label>
+          </div>
+          <div class="guide-crops">
+            <figure><canvas id="guide-before" width="240" height="180"></canvas><figcaption id="guide-before-date"></figcaption></figure>
+            <figure><canvas id="guide-after" width="240" height="180"></canvas><figcaption id="guide-after-date"></figcaption></figure>
+          </div>
+          <p id="guide-crop-note" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  </section>
+
+  <section class="shell section" id="nisar-analysis" aria-labelledby="nisar-title">
+    <div class="section-head">
+      <div><h2 id="nisar-title">NISAR change analysis</h2><p>Compare dated radar passes and inspect changes in backscatter.</p></div>
+    </div>
+    <div class="panel nisar-controls">
+      <form id="nisar-form" class="nisar-form">
+        <label>Glacier<select id="nisar-site" required></select></label>
+        <label>Year<select id="nisar-year"></select></label>
+        <label><span id="nisar-selection-label">Available comparison</span><select id="nisar-pair" required disabled></select></label>
+        <button class="primary" id="nisar-run" type="submit" disabled>Open comparison</button>
+        <button class="secondary" id="nisar-find" type="button" hidden>Retry date lookup</button>
+      </form>
+      <p id="nisar-status" role="status">Loading the glacier catalog…</p>
+      <p id="nisar-date-status" role="status"></p>
+      <p class="muted">Hubbard includes a processed change map. Other glaciers show available NISAR scenes and their coverage. <a href="https://github.com/ashv04/slide-trace" target="_blank" rel="noopener">SlideTrace project and methods ↗</a></p>
+    </div>
+    <div id="nisar-catalog" class="nisar-result" hidden>
+      <div class="panel nisar-map-panel">
+        <div class="nisar-map-head"><h3>Radar scene coverage</h3><span>NASA Earthdata · ASF</span></div>
+        <div id="nisar-footprint-map" aria-label="Selected radar scene footprint and glacier location"></div>
+        <p id="nisar-footprint-note" class="nisar-legend">The orange outline shows the selected scene. The marker shows the glacier location.</p>
+      </div>
+      <div class="panel nisar-patches">
+        <h3 id="nisar-catalog-title">Radar acquisitions</h3>
+        <ul id="nisar-acquisitions" aria-label="Radar acquisitions"></ul>
+        <div id="nisar-acquisition-detail" class="nisar-acquisition-detail" aria-live="polite"></div>
+      </div>
+    </div>
+    <div id="nisar-result" class="nisar-result" hidden>
+      <div class="panel nisar-map-panel">
+        <div class="nisar-map-head">
+          <h3 id="nisar-comparison"></h3>
+          <label>Before / after <input id="nisar-swipe" type="range" min="0" max="100" value="50"></label>
+        </div>
+        <canvas id="nisar-map" aria-label="Aligned radar comparison with selectable change patches">Select a patch from the ranked list for its evidence.</canvas>
+        <div class="nisar-legend">
+          <span class="nisar-increase">Increase</span><span class="nisar-decrease">Decrease</span>
+          <label id="nisar-reference-control" hidden><input id="nisar-reference" type="checkbox" checked> USGS survey and points</label>
+          <a id="nisar-source" target="_blank" rel="noopener">NISAR data source ↗</a>
+        </div>
+      </div>
+      <div class="panel nisar-patches">
+        <h3>Radar change candidates</h3>
+        <label for="nisar-threshold">Minimum absolute median change <output id="nisar-db"></output></label>
+        <input id="nisar-threshold" type="range" min="0" max="12" step="0.1" value="0">
+        <p id="nisar-count" aria-live="polite"></p>
+        <ul id="nisar-list"></ul>
+        <div id="nisar-evidence" aria-live="polite"><p>Select a patch to see its measurements.</p></div>
+        <button class="secondary" id="nisar-save" type="button" hidden>Save patch</button>
+        <button class="secondary" id="nisar-export" type="button" disabled>Export saved patches</button>
+        <p id="nisar-review" role="status"></p>
+      </div>
     </div>
   </section>
 
   <section class="shell section lab" id="analysis" aria-labelledby="analysis-title">
-    <div class="section-head"><div><div class="eyebrow"><span class="dash"></span> ANALYSIS LAB</div><h2 id="analysis-title">What changed?</h2><p>Investigate the selected imagery with a connected analysis model.</p></div><button id="settings-open" class="secondary" type="button">⚙ &nbsp; Model settings</button></div>
+    <div class="section-head">
+      <div><h2 id="analysis-title">What changed?</h2><p>Radar measurements for the comparison on your map.</p></div>
+      <a class="secondary" href="#nisar-analysis">Back to radar map ↑</a>
+    </div>
     <div class="lab-grid">
       <div class="panel lab-panel">
-        <div class="lab-top"><h3>Glacier analysis</h3><span class="data-tag" id="mode-status"><i></i> Demo mode</span></div>
-        <div class="pair" id="pair-summary">Columbia Glacier · 1986 → 2024</div>
-        <form id="analysis-form"><label for="question">What should the analysis focus on?</label><textarea maxlength="1000" id="question" rows="3">Describe the visible change in the glacier front and exposed rock.</textarea><div class="lab-actions"><button class="primary" id="run" type="submit">Run analysis <span aria-hidden="true">✧</span></button><button class="secondary" id="export" type="button">Export scene pair <span aria-hidden="true">↓</span></button></div></form>
+        <h3 id="overview-glacier">Glacier comparison</h3>
+        <div class="pair" id="overview-pair" hidden></div>
+        <p id="overview-status" role="status">Loading the radar comparison…</p>
+        <ul id="overview-measurements" class="nisar-metrics" hidden></ul>
       </div>
-      <div class="panel result" aria-labelledby="result-title" aria-live="polite"><div class="lab-top"><h3 id="result-title">Findings</h3><span id="result-kind" class="mono"></span></div><div id="result-body"><p>Run the analysis to see an example of how findings will appear. Add your model endpoint in settings to generate results for the selected pair.</p></div></div>
+      <div class="panel result" aria-labelledby="overview-title">
+        <h3 id="overview-title">Findings</h3>
+        <div id="overview-findings"></div>
+      </div>
     </div>
   </section>
 
@@ -283,16 +459,7 @@ dialog{background:#211b18;border-color:#86553f}
   </section>
 
 </main>
-<footer class="foot"><div class="shell"><a href="#top" class="brand"><span class="mark" aria-hidden="true">❄</span>Cryo<span>Trace</span></a><a href="data:text/plain;charset=utf-8,CryoTrace%20model%20integration%0A%0AOpen%20CryoTrace.html%20in%20a%20browser%20for%20a%20quick%20preview.%20Serve%20dist%2F%20with%20any%20static%20HTTP%20server%20when%20editing%20the%20source%20or%20connecting%20a%20local%20backend.%0AThere%20is%20no%20frontend%20build%20step.%20Imagery%20loads%20from%20NASA%20Earth%20Observatory.%0A%0A1.%20Expose%20an%20HTTPS%20JSON%20endpoint%20%28for%20example%2C%20POST%20%2Fapi%2Fanalyze%29.%0A2.%20If%20the%20endpoint%20is%20on%20a%20different%20origin%2C%20handle%20OPTIONS%20and%20allow%20the%0A%20%20%20CryoTrace%20origin%2C%20POST%2C%20and%20the%20Content-Type%20header%20in%20the%20CORS%20response.%0A%20%20%20During%20development%2C%20serve%20dist%2F%20over%20localhost%20and%20allow%20that%20origin.%0A%20%20%20The%20standalone%20file%20runs%20on%20a%20file%20origin.%20Use%20a%20local%20HTTP%20server%20for%20API%20testing.%0A3.%20In%20CryoTrace%2C%20open%20Analysis%20%3E%20Model%20settings%2C%20paste%20the%20full%20endpoint%2C%20and%20run.%0A%20%20%20Use%20Export%20scene%20pair%20for%20a%20real%20request%20fixture.%0A%0ARequest%20example%3A%0A%7B%0A%20%20%22schemaVersion%22%3A%20%221.0%22%2C%0A%20%20%22glacier%22%3A%20%7B%0A%20%20%20%20%22id%22%3A%20%22columbia-alaska%22%2C%0A%20%20%20%20%22name%22%3A%20%22Columbia%20Glacier%22%2C%0A%20%20%20%20%22coordinates%22%3A%20%7B%20%22lat%22%3A%2061.14%2C%20%22lon%22%3A%20-147.12%20%7D%0A%20%20%7D%2C%0A%20%20%22before%22%3A%20%7B%20%22year%22%3A%201986%2C%20%22acquiredOn%22%3A%20%221986-07-28%22%2C%20%22sensor%22%3A%20%22Landsat%205%20TM%22%2C%20%22imageUrl%22%3A%20%22https%3A%2F%2F...%22%2C%20%22sourceUrl%22%3A%20%22https%3A%2F%2F...%22%20%7D%2C%0A%20%20%22after%22%3A%20%7B%20%22year%22%3A%202024%2C%20%22acquiredOn%22%3A%20%222024-08-05%22%2C%20%22sensor%22%3A%20%22Landsat%208%20OLI%22%2C%20%22imageUrl%22%3A%20%22https%3A%2F%2F...%22%2C%20%22sourceUrl%22%3A%20%22https%3A%2F%2F...%22%20%7D%2C%0A%20%20%22question%22%3A%20%22Describe%20the%20visible%20change%20in%20the%20glacier%20front%20and%20exposed%20rock.%22%0A%7D%0A%0AResponse%20example%3A%0A%7B%0A%20%20%22summary%22%3A%20%22The%20main%20ice%20front%20appears%20farther%20inland%20in%20the%20later%20scene.%22%2C%0A%20%20%22observations%22%3A%20%5B%22Dark%20water%20occupies%20more%20of%20the%20fjord%20near%20the%20earlier%20ice%20front.%22%5D%2C%0A%20%20%22limitations%22%3A%20%22The%20visual%20comparison%20does%20not%20quantify%20terminus%20displacement.%22%2C%0A%20%20%22sources%22%3A%20%5B%7B%20%22label%22%3A%20%22NASA%20Earth%20Observatory%22%2C%20%22url%22%3A%20%22https%3A%2F%2Fscience.nasa.gov%2Fearth%2Fearth-observatory%2Fworld-of-change%2Fcolumbia-glacier%2F%22%20%7D%5D%0A%7D%0A%0AOnly%20summary%20is%20required.%20Other%20response%20fields%20are%20optional.%0AThe%20request%20is%20cancelled%20if%20the%20scene%20pair%20or%20model%20settings%20change.%0AThe%20browser%20sends%20no%20credentials%20and%20stops%20waiting%20after%2035%20seconds.%0AKeep%20model%20provider%20secrets%20on%20the%20backend.%20For%20live%20glacier%20measurement%2C%0Areturn%20values%20backed%20by%20calibrated%2C%20georeferenced%20data%20and%20a%20documented%20method.%0AThe%20current%20image%20catalog%20is%20in%20app.js.%20Its%20Landsat%20illustrations%20are%20for%0Avisual%20comparison.%20To%20use%20NISAR%2C%20supply%20the%20correct%20scene%20URLs%2C%20product%0Ametadata%2C%20and%20a%20shared%20map%20projection%20or%20matching%20pre-rendered%20views.%0A" download="integration.txt">Model integration guide ↓</a></div></footer>
-<dialog id="settings">
-  <form id="settings-form">
-    <div class="lab-top"><h3>Model settings</h3><button id="settings-close" class="icon" type="button" aria-label="Close model settings">×</button></div>
-    <label for="endpoint">Analysis endpoint</label><input id="endpoint" type="url" placeholder="https://your-server.example/api/analyze">
-    <p>Use your team’s HTTPS endpoint or a local HTTP endpoint for development. Leave this blank to use the built-in demo.</p>
-    <p id="settings-error" role="alert"></p>
-    <div class="lab-actions"><button class="primary" type="submit">Save settings</button><a class="secondary" href="data:text/plain;charset=utf-8,CryoTrace%20model%20integration%0A%0AOpen%20CryoTrace.html%20in%20a%20browser%20for%20a%20quick%20preview.%20Serve%20dist%2F%20with%20any%20static%20HTTP%20server%20when%20editing%20the%20source%20or%20connecting%20a%20local%20backend.%0AThere%20is%20no%20frontend%20build%20step.%20Imagery%20loads%20from%20NASA%20Earth%20Observatory.%0A%0A1.%20Expose%20an%20HTTPS%20JSON%20endpoint%20%28for%20example%2C%20POST%20%2Fapi%2Fanalyze%29.%0A2.%20If%20the%20endpoint%20is%20on%20a%20different%20origin%2C%20handle%20OPTIONS%20and%20allow%20the%0A%20%20%20CryoTrace%20origin%2C%20POST%2C%20and%20the%20Content-Type%20header%20in%20the%20CORS%20response.%0A%20%20%20During%20development%2C%20serve%20dist%2F%20over%20localhost%20and%20allow%20that%20origin.%0A%20%20%20The%20standalone%20file%20runs%20on%20a%20file%20origin.%20Use%20a%20local%20HTTP%20server%20for%20API%20testing.%0A3.%20In%20CryoTrace%2C%20open%20Analysis%20%3E%20Model%20settings%2C%20paste%20the%20full%20endpoint%2C%20and%20run.%0A%20%20%20Use%20Export%20scene%20pair%20for%20a%20real%20request%20fixture.%0A%0ARequest%20example%3A%0A%7B%0A%20%20%22schemaVersion%22%3A%20%221.0%22%2C%0A%20%20%22glacier%22%3A%20%7B%0A%20%20%20%20%22id%22%3A%20%22columbia-alaska%22%2C%0A%20%20%20%20%22name%22%3A%20%22Columbia%20Glacier%22%2C%0A%20%20%20%20%22coordinates%22%3A%20%7B%20%22lat%22%3A%2061.14%2C%20%22lon%22%3A%20-147.12%20%7D%0A%20%20%7D%2C%0A%20%20%22before%22%3A%20%7B%20%22year%22%3A%201986%2C%20%22acquiredOn%22%3A%20%221986-07-28%22%2C%20%22sensor%22%3A%20%22Landsat%205%20TM%22%2C%20%22imageUrl%22%3A%20%22https%3A%2F%2F...%22%2C%20%22sourceUrl%22%3A%20%22https%3A%2F%2F...%22%20%7D%2C%0A%20%20%22after%22%3A%20%7B%20%22year%22%3A%202024%2C%20%22acquiredOn%22%3A%20%222024-08-05%22%2C%20%22sensor%22%3A%20%22Landsat%208%20OLI%22%2C%20%22imageUrl%22%3A%20%22https%3A%2F%2F...%22%2C%20%22sourceUrl%22%3A%20%22https%3A%2F%2F...%22%20%7D%2C%0A%20%20%22question%22%3A%20%22Describe%20the%20visible%20change%20in%20the%20glacier%20front%20and%20exposed%20rock.%22%0A%7D%0A%0AResponse%20example%3A%0A%7B%0A%20%20%22summary%22%3A%20%22The%20main%20ice%20front%20appears%20farther%20inland%20in%20the%20later%20scene.%22%2C%0A%20%20%22observations%22%3A%20%5B%22Dark%20water%20occupies%20more%20of%20the%20fjord%20near%20the%20earlier%20ice%20front.%22%5D%2C%0A%20%20%22limitations%22%3A%20%22The%20visual%20comparison%20does%20not%20quantify%20terminus%20displacement.%22%2C%0A%20%20%22sources%22%3A%20%5B%7B%20%22label%22%3A%20%22NASA%20Earth%20Observatory%22%2C%20%22url%22%3A%20%22https%3A%2F%2Fscience.nasa.gov%2Fearth%2Fearth-observatory%2Fworld-of-change%2Fcolumbia-glacier%2F%22%20%7D%5D%0A%7D%0A%0AOnly%20summary%20is%20required.%20Other%20response%20fields%20are%20optional.%0AThe%20request%20is%20cancelled%20if%20the%20scene%20pair%20or%20model%20settings%20change.%0AThe%20browser%20sends%20no%20credentials%20and%20stops%20waiting%20after%2035%20seconds.%0AKeep%20model%20provider%20secrets%20on%20the%20backend.%20For%20live%20glacier%20measurement%2C%0Areturn%20values%20backed%20by%20calibrated%2C%20georeferenced%20data%20and%20a%20documented%20method.%0AThe%20current%20image%20catalog%20is%20in%20app.js.%20Its%20Landsat%20illustrations%20are%20for%0Avisual%20comparison.%20To%20use%20NISAR%2C%20supply%20the%20correct%20scene%20URLs%2C%20product%0Ametadata%2C%20and%20a%20shared%20map%20projection%20or%20matching%20pre-rendered%20views.%0A" download="integration.txt">Download API guide ↓</a></div>
-  </form>
-</dialog>
+<footer class="foot"><div class="shell"><a href="#top" class="brand"><span class="mark" aria-hidden="true">❄</span>Cryo<span>Trace</span></a></div><a href="/demo.html">Project demo</a> <a href="/project-credits.html">AI use and data credits</a></footer>
 <script>
 "use strict";
 
@@ -316,16 +483,16 @@ const play = $("play");
 const wipe = $("wipe");
 const scene = $("scene");
 const result = $("result-body");
-const settings = $("settings");
-const field = $("endpoint");
+let explorerOptical = {archive: true};
+let cropImages;
+let cropVersion = 0;
+let pickingSpot = false;
 let before = 0;
 let after = frames.length - 1;
 let magnification = 1;
 let timer;
 let request;
-let endpoint = "";
 let imageFailures = new Set();
-try { endpoint = normalizeEndpoint(localStorage.getItem("cryotrace.endpoint") || ""); } catch {}
 
 const make = (tag, value, className) => {
   const node = document.createElement(tag);
@@ -390,7 +557,7 @@ function renderPair() {
   $("before-label").textContent = a;
   $("after-label").textContent = b;
   $("span-years").textContent = (b - a) + " years apart";
-  $("pair-summary").textContent = "Columbia Glacier · " + a + " → " + b;
+  if (explorerOptical.archive) refreshGuide();
   stops.forEach((stop, index) => {
     stop.disabled = index <= before;
     stop.setAttribute("aria-pressed", String(index === after));
@@ -403,7 +570,6 @@ function updateSelection(nextBefore, nextAfter, fromPlayback = false) {
   if (nextBefore >= nextAfter || (before === nextBefore && after === nextAfter)) return;
   before = nextBefore;
   after = nextAfter;
-  resetResult("Scene pair changed. Run the analysis for the updated comparison.");
   renderPair();
 }
 
@@ -463,61 +629,40 @@ $("zoom-reset").addEventListener("click", () => {
   wipe.dispatchEvent(new Event("input"));
 });
 
-function normalizeEndpoint(value) {
-  if (!value) return "";
-  const url = new URL(value);
-  const local = ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
-  if ((url.protocol !== "https:" && !(local && url.protocol === "http:")) ||
-      url.username || url.password || url.hash) {
-    throw new Error("Enter an HTTPS URL or a local HTTP URL without credentials or a fragment.");
-  }
-  return url.href;
+function opticalContext() {
+  if (!explorerOptical.archive) return explorerOptical.scenes ? explorerOptical : null;
+  return {
+    archive: true,
+    glacier: {id: "columbia-alaska", name: "Columbia Glacier", coordinates: {lat: 61.14, lon: -147.12}},
+    scenes: {before: frames[before], after: frames[after]},
+  };
 }
 
-function updateModeLabel() {
-  const badge = $("mode-status");
-  badge.textContent = endpoint ? " Endpoint configured" : " Demo mode";
-  badge.prepend(document.createElement("i"));
+function acquired(scene) {
+  return scene.acquiredOn || scene.date;
 }
-
-$("settings-open").addEventListener("click", () => {
-  field.value = endpoint;
-  $("settings-error").textContent = "";
-  settings.showModal();
-});
-$("settings-close").addEventListener("click", () => settings.close());
-$("settings-form").addEventListener("submit", event => {
-  event.preventDefault();
-  let value;
-  try {
-    value = normalizeEndpoint(field.value.trim());
-  } catch (error) {
-    $("settings-error").textContent = error instanceof TypeError ? "Enter a full URL, such as https://your-server.example/api/analyze." : error.message;
-    return;
-  }
-  endpoint = value;
-  try { localStorage.setItem("cryotrace.endpoint", endpoint); } catch {}
-  updateModeLabel();
-  resetResult(endpoint ? "Endpoint configured. Run the analysis to send the selected scenes to your model." : "Demo mode is active. Run the analysis to see an example.");
-  settings.close();
-});
 
 function payload() {
+  const active = opticalContext();
+  if (!active) return null;
+  const scene = item => ({
+    ...item, year: Number(acquired(item).slice(0, 4)), acquiredOn: acquired(item),
+    sensor: item.sensor || item.platform,
+  });
   return {
-    schemaVersion: "1.0",
-    glacier: {id: "columbia-alaska", name: "Columbia Glacier", coordinates: {lat: 61.14, lon: -147.12}},
-    before: frames[before],
-    after: frames[after],
-    question: $("question").value.trim() || "Describe the visible glacier changes."
+    schemaVersion: "1.0", glacier: active.glacier,
+    before: scene(active.scenes.before), after: scene(active.scenes.after),
+    question: $("question").value.trim() || "Describe the visible glacier changes.",
   };
 }
 
 $("export").addEventListener("click", () => {
   const data = payload();
+  if (!data) return;
   const blob = new Blob([JSON.stringify(data, null, 2)], {type: "application/json"});
   const link = document.createElement("a");
   link.href = URL.createObjectURL(blob);
-  link.download = "columbia-" + data.before.year + "-" + data.after.year + ".json";
+  link.download = data.glacier.id + "-" + data.before.acquiredOn + "-" + data.after.acquiredOn + ".json";
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 });
@@ -531,7 +676,7 @@ function resetResult(message) {
 }
 
 function setBusy(value) {
-  $("run").disabled = value;
+  $("run").disabled = value || !opticalContext();
   result.parentElement.dataset.busy = String(value);
 }
 
@@ -563,49 +708,190 @@ function showFindings(data, label) {
   }
 }
 
-function sampleFindings(data) {
-  const isFullSpan = data.before.year === 1986 && data.after.year === 2024;
-  return {
-    summary: isFullSpan
-      ? "Over the full archive span, Columbia Glacier’s main ice front moved inland, leaving a longer reach of open fjord."
-      : "Example finding from the full Columbia archive. Compare the selected pair visually or connect a model for a pair-specific interpretation.",
-    observations: isFullSpan ? [
-      "Follow the main glacier tongue and look for where bright cyan ice gives way to darker water.",
-      "Brown bands along the valley sides can help locate newly exposed bedrock."
-    ] : [],
-    limitations: "Built-in archive context. The demo does not process pixels or respond to the custom question.",
-    sources: [{label: "NASA Earth Observatory", url: sourceUrl}]
+function showGuide() {
+  const active = opticalContext();
+  if (!active) {
+    resetResult("Choose an available Landsat pair in the Scene Explorer to start.");
+    return;
+  }
+  const {before: first, after: last} = active.scenes;
+  const title = active.glacier.name;
+  const days = Math.round((Date.parse(acquired(last)) - Date.parse(acquired(first))) / 86400000);
+  const topic = $("guide-topic").value;
+  const tips = {
+    context: [
+      title + " is the glacier in the current Landsat comparison.",
+      "The scenes were acquired " + days.toLocaleString() + " days apart. Check the acquisition dates when comparing seasonal snow.",
+    ],
+    front: [
+      "Look for the boundary between the ice tongue and the water or land in front of it.",
+      "Pick a spot at that boundary. Use a persistent shoreline, ridge, or headland to orient yourself as you compare the two crops.",
+    ],
+    land: [
+      "Follow the glacier margins and look for bands or patches where the false-color tone changes between dates.",
+      "Check the same area against a nearby mountain slope. Shadow and seasonal snow can change the apparent boundary.",
+    ],
+    quality: [
+      "Look for bright cloud and dark shadow that obscure the same feature differently between dates.",
+      "Choose a clearer area or try a different scene pair when the feature is obscured.",
+    ],
   };
+  if (active.archive && topic === "context") {
+    tips.context[0] = "Columbia Glacier is a tidewater glacier in Prince William Sound, Alaska. The images are from NASA’s Columbia Glacier Landsat archive.";
+  }
+  if (active.archive && topic === "front") {
+    tips.front.push("In this archive, snow and ice are usually cyan and open water is dark blue. Floating ice can obscure the ice front.");
+  }
+  if (!active.archive && (topic === "context" || topic === "quality")) {
+    tips[topic].push("Catalog cloud cover across the full scenes was " + first.sceneCloudPercent + "% and " +
+      last.sceneCloudPercent + "%. Check the glacier itself for clouds in the crop.");
+  }
+  request?.abort();
+  request = undefined;
+  setBusy(false);
+  showFindings({
+    summary: acquired(first) + " → " + acquired(last),
+    observations: tips[topic],
+    limitations: active.archive ? "Archive crops use the same image position. Use landmarks to check alignment before interpreting a shift."
+      : "Both scenes use the same geographic crop. Use the guide for visual interpretation.",
+    sources: active.archive ? [{label: "NASA Earth Observatory", url: sourceUrl}]
+      : [{label: "Earlier Landsat scene", url: first.sourceUrl}, {label: "Later Landsat scene", url: last.sourceUrl}],
+  }, "CURRENT SCENES");
 }
+
+function stopPicking() {
+  pickingSpot = false;
+  $("guide-pick-status").hidden = true;
+  document.querySelectorAll(".guide-picking").forEach(scene => scene.classList.remove("guide-picking"));
+}
+
+function refreshGuide() {
+  const active = opticalContext();
+  stopPicking();
+  cropVersion++;
+  cropImages = undefined;
+  $("guide-crops").hidden = true;
+  $("guide-spot").disabled = $("export").disabled = $("guide-topic").disabled = !active;
+  $("pair-summary").textContent = active
+    ? active.glacier.name + " · " + acquired(active.scenes.before) + " → " + acquired(active.scenes.after)
+    : "No Landsat pair loaded";
+  showGuide();
+}
+
+function drawGuideCrops() {
+  if (!cropImages) return;
+  const x = Number($("guide-x").value) / 100;
+  const y = Number($("guide-y").value) / 100;
+  for (const [index, side] of ["before", "after"].entries()) {
+    const image = cropImages[index];
+    const canvas = $("guide-" + side);
+    const width = image.naturalWidth * 0.24;
+    const height = width * canvas.height / canvas.width;
+    const left = Math.max(0, Math.min(image.naturalWidth - width, x * image.naturalWidth - width / 2));
+    const top = Math.max(0, Math.min(image.naturalHeight - height, y * image.naturalHeight - height / 2));
+    canvas.getContext("2d").drawImage(image, left, top, width, height, 0, 0, canvas.width, canvas.height);
+  }
+}
+
+async function openGuideCrops() {
+  const active = opticalContext();
+  if (!active) return;
+  const version = ++cropVersion;
+  $("guide-crops").hidden = false;
+  cropImages = undefined;
+  for (const side of ["before", "after"]) {
+    const canvas = $("guide-" + side);
+    canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
+    $("guide-" + side + "-date").textContent = acquired(active.scenes[side]);
+  }
+  $("guide-crop-note").textContent = "Loading both crops…";
+  try {
+    const images = await Promise.all(Object.values(active.scenes).map(scene => new Promise((resolve, reject) => {
+      const image = new Image();
+      image.onload = () => resolve(image);
+      image.onerror = reject;
+      image.src = scene.imageUrl;
+    })));
+    if (version !== cropVersion) return;
+    cropImages = images;
+    drawGuideCrops();
+    $("guide-crop-note").textContent = "Move either position slider to inspect a different spot in both scenes.";
+  } catch {
+    if (version === cropVersion) $("guide-crop-note").textContent = "One of the Landsat crops could not be loaded.";
+  }
+}
+
+$("guide-topic").addEventListener("change", showGuide);
+$("guide-x").addEventListener("input", drawGuideCrops);
+$("guide-y").addEventListener("input", drawGuideCrops);
+$("guide-spot").addEventListener("click", () => {
+  const active = opticalContext();
+  if (!active) return;
+  openGuideCrops();
+  pickingSpot = true;
+  $("guide-pick-status").hidden = false;
+  $(active.archive ? "scene" : "explorer-landsat-scene").classList.add("guide-picking");
+  $("observatory").scrollIntoView();
+});
+for (const [sceneId, imageId] of [["scene", "after-img"], ["explorer-landsat-scene", "explorer-landsat-after"]]) {
+  $(sceneId).addEventListener("click", event => {
+    if (!pickingSpot) return;
+    const displayed = $(imageId);
+    const earlier = $(sceneId === "scene" ? "before-img" : "explorer-landsat-before");
+    const visible = $(sceneId).dataset.mode === "before" ? earlier : displayed;
+    const bounds = visible.getBoundingClientRect();
+    if (!visible.naturalWidth) return;
+    const scale = getComputedStyle(visible).objectFit === "contain"
+      ? Math.min(bounds.width / visible.naturalWidth, bounds.height / visible.naturalHeight) : null;
+    const width = scale ? visible.naturalWidth * scale : bounds.width;
+    const height = scale ? visible.naturalHeight * scale : bounds.height;
+    const x = (event.clientX - bounds.left - (bounds.width - width) / 2) / width;
+    const y = (event.clientY - bounds.top - (bounds.height - height) / 2) / height;
+    if (x < 0 || x > 1 || y < 0 || y > 1) return;
+    $("guide-x").value = Math.round(x * 100);
+    $("guide-y").value = Math.round(y * 100);
+    stopPicking();
+    drawGuideCrops();
+    $("guide-crops").scrollIntoView({block: "center"});
+  });
+}
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && pickingSpot) stopPicking();
+});
+document.addEventListener("cryotrace-optical", event => {
+  explorerOptical = event.detail;
+  refreshGuide();
+});
 
 $("analysis-form").addEventListener("submit", async event => {
   event.preventDefault();
   stopPlaying();
   const data = payload();
-  if (!endpoint) {
-    showFindings(sampleFindings(data), "ARCHIVE EXAMPLE");
-    return;
-  }
+  if (!data) return;
   const active = new AbortController();
   request = active;
-  const timeout = setTimeout(() => active.abort(), 35000);
+  const timeout = setTimeout(() => active.abort(), 75000);
   setBusy(true);
   $("result-kind").textContent = "RUNNING";
   result.replaceChildren(make("p", "Waiting for the model to analyze the selected scenes…"));
   try {
-    const response = await fetch(endpoint, {
+    const response = await fetch("/api/index.php?route=analyze", {
       method: "POST", headers: {"Content-Type": "application/json", "Accept": "application/json"},
-      body: JSON.stringify(data), signal: active.signal, credentials: "omit", redirect: "error"
+      body: JSON.stringify({
+        glacier: {id: data.glacier.id}, before: {year: data.before.year},
+        after: {year: data.after.year}, question: data.question,
+      }),
+      signal: active.signal, mode: "same-origin", credentials: "omit", redirect: "error"
     });
     if (!response.ok) throw new Error("The model returned HTTP " + response.status + ".");
     const findings = await response.json();
     if (typeof findings?.summary !== "string" || !findings.summary.trim()) throw new Error("The response needs a non-empty summary field.");
-    if (request === active) showFindings(findings, "MODEL RESPONSE");
+    if (request === active) showFindings(findings, findings.mode || "Cryo AI");
   } catch (error) {
     if (request !== active) return;
     const message = active.signal.aborted ? "The analysis timed out. Try again." :
-      error instanceof TypeError ? "The endpoint could not be reached. Check its URL, availability, and CORS settings." :
-      error instanceof SyntaxError ? "The endpoint did not return valid JSON." : error.message;
+      error instanceof TypeError ? "Cryo AI could not be reached. Try again." :
+      error instanceof SyntaxError ? "Cryo AI returned an unreadable response. Try again." : error.message;
     $("result-kind").textContent = "REQUEST FAILED";
     result.replaceChildren(make("p", message, "warning"));
   } finally {
@@ -618,7 +904,6 @@ $("analysis-form").addEventListener("submit", async event => {
 });
 
 document.documentElement.style.setProperty("--hero-image", 'url("' + 'https://asapdata.arc.nasa.gov/gallery/icebridge/1742640.helheimcalvingfront.jpg' + '")');
-updateModeLabel();
 renderPair();
 zoom(1);
 

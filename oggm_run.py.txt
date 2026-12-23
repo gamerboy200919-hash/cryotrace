@@ -1,0 +1,59 @@
+"""Run OGGM from an existing calibrated glacier directory and export a chartable CSV."""
+import argparse
+import csv
+import uuid
+from pathlib import Path
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("glacier_dir", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--start", type=int, required=True)
+    parser.add_argument("--end", type=int, required=True)
+    parser.add_argument("--climate-file", default="climate_historical")
+    parser.add_argument("--climate-suffix", default="")
+    parser.add_argument("--geometry-year", type=int)
+    parser.add_argument("--geometry-suffix")
+    args = parser.parse_args()
+    if args.start >= args.end or not args.glacier_dir.is_dir():
+        parser.error("provide an existing glacier directory and a time window with end after start")
+    if (args.geometry_year is None) != (args.geometry_suffix is None):
+        parser.error("pass both geometry arguments to initialize from a previous run")
+    if args.geometry_year is not None and args.geometry_year != args.start:
+        parser.error("the initial geometry year must match the start year")
+
+    from oggm import cfg, tasks, utils
+    import xarray as xr
+
+    cfg.initialize()
+    directory = args.glacier_dir.resolve()
+    glacier_id = directory.name
+    if not (directory / 'outlines.shp').is_file() or directory.parent.name != glacier_id[:-3] or directory.parent.parent.name != glacier_id[:-6]:
+        parser.error('use the existing glacier-specific directory in the standard OGGM folder layout')
+    gdir = utils.GlacierDirectory(glacier_id, base_dir=str(directory.parents[2]))
+    suffix = "_cryotrace_" + uuid.uuid4().hex[:8]
+    options = {}
+    if args.geometry_year is not None:
+        options = {"init_model_filesuffix": args.geometry_suffix, "init_model_yr": args.geometry_year}
+
+    tasks.run_from_climate_data(
+        gdir, ys=args.start, ye=args.end, climate_filename=args.climate_file,
+        climate_input_filesuffix=args.climate_suffix, output_filesuffix=suffix, **options
+    )
+    with xr.open_dataset(gdir.get_filepath("model_diagnostics", filesuffix=suffix)) as ds:
+        required = ("length_m", "volume_m3", "area_m2")
+        if any(name not in ds for name in required):
+            raise ValueError("Enable length_m, volume_m3 and area_m2 in OGGM diagnostics")
+        with args.output.open("w", newline="", encoding="utf-8") as file:
+            writer = csv.writer(file)
+            writer.writerow(["year", "length_m", "area_m2", "volume_m3", "mean_thickness_m"])
+            for year, length, area, volume in zip(ds.time.values, ds.length_m.values,
+                                                  ds.area_m2.values, ds.volume_m3.values):
+                writer.writerow([float(year), float(length), float(area), float(volume),
+                                 float(volume / area) if area > 0 else ""])
+    print(f"Saved modeled values to {args.output}.")
+
+
+if __name__ == "__main__":
+    main()
