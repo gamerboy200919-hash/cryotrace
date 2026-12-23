@@ -41,6 +41,10 @@ Open [CryoTrace](http://127.0.0.1:8000/) and check [API health](http://127.0.0.1
 
 The observatory calls its own PHP API. Set `GEMINI_API_KEY` in the server environment to enable model-backed responses. Keep credentials outside the repository. The health endpoint reports whether the key is configured through the `visionModel` field.
 
+## Contributors
+
+[@gamerboy200919-hash](https://github.com/gamerboy200919-hash) · [@dotaryan28-arch](https://github.com/dotaryan28-arch)
+
 ## Data sources
 
 See the [project credits](project-credits.html) and [SlideTrace processing methods](https://github.com/ashv04/slide-trace) for radar data and attribution. The judging excerpt is reproduced for reference. The MIT license applies to CryoTrace code.
