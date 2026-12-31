@@ -6,11 +6,11 @@ CryoTrace is an open-source glacier observatory that runs in your browser. Drag 
 
 ## New in the atlas — Iceprint
 
-Choose **Try Iceprint** on the home page or **Iceprint** in the [glacier atlas](globe.html). Drag the white points to trace either branch of Columbia Glacier. Each row on the right shows what lay along that exact path in one of 29 Landsat images from 1986 to 2024.
+[Open the live Iceprint demo](https://cryotrace-iceprint.janhoustonyt.chatgpt.site). Drag the white points to trace either branch of Columbia Glacier. Each row on the right shows what lay along that exact path in one of 29 Landsat images from 1986 to 2024.
 
 Try pinning the ice front in 1986. Move to 2024, tap the new edge and check the distance along the path. **Copy link** preserves the path, year, cursor and pin. **Save PNG** exports both views, the comparison and the image credits.
 
-[![Iceprint showing the 2010 ice front and 29 time slices](iceprint/preview.png)](iceprint/)
+[![Iceprint showing the 2010 ice front and 29 time slices](iceprint/preview.png)](https://cryotrace-iceprint.janhoustonyt.chatgpt.site)
 
 [Sampling and path geometry](iceprint/transect.mjs) · [Controls](iceprint/iceprint.mjs) · [Source images and method](iceprint/README.md) · [Tests](iceprint/transect.test.mjs)
 
