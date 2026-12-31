@@ -4,6 +4,18 @@
 
 CryoTrace is an open-source glacier observatory that runs in your browser. Drag the slider across Alaska’s Columbia Glacier to compare Landsat images from 1986 and 2024. Pick a bend in the coastline as a reference, then step through the timeline to see when the ice retreated past it.
 
+## New in the atlas — Iceprint
+
+Choose **Try Iceprint** on the home page or **Iceprint** in the [glacier atlas](globe.html). Drag the white points to trace either branch of Columbia Glacier. Each row on the right shows what lay along that exact path in one of 29 Landsat images from 1986 to 2024.
+
+Try pinning the ice front in 1986. Move to 2024, tap the new edge and check the distance along the path. **Copy link** preserves the path, year, cursor and pin. **Save PNG** exports both views, the comparison and the image credits.
+
+[![Iceprint showing the 2010 ice front and 29 time slices](iceprint/preview.png)](iceprint/)
+
+[Sampling and path geometry](iceprint/transect.mjs) · [Controls](iceprint/iceprint.mjs) · [Source images and method](iceprint/README.md) · [Tests](iceprint/transect.test.mjs)
+
+OpenAI Codex designed and implemented Iceprint and its tests. See [AI use and data credits](project-credits.html).
+
 ## Recognition
 
 Team SOLEC earned **5/5 — Exemplary** in local judging at the **2026 NASA Space Apps Challenge in Houston** for *Dancing with the SARs*. The judge awarded full marks for impact, creativity, validity, relevance and presentation.

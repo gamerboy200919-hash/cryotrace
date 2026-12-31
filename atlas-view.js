@@ -51,6 +51,7 @@
     byId("site-region").textContent=site.region;
     byId("site-name").textContent=site.name;
     byId("site-point").textContent=formatPoint(site.point);
+    byId("iceprint-link").hidden = site.id !== "columbia";
     byId("ask-site").href="cryo-ai.html?site="+encodeURIComponent(site.id);
     const url=new URL(location.href);
     url.searchParams.set("site",site.id);

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1116">
+  <title>Iceprint · Columbia Glacier · CryoTrace</title>
+  <meta name="description" content="Draw a path on Columbia Glacier and stack the same pixels across 29 Landsat scenes to see where ice gave way to water.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="iceprint.css">
+  <script type="module" src="iceprint.mjs"></script>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21 14 5l5 8 3-4 8 12H3Zm3 4h21M10 29h13M10 12l5 3 3-3"/></svg>Cryo<span>Trace</span></a>
+      <a class="back" href="../globe.html?site=columbia">Glacier atlas</a>
+      <div class="actions">
+        <button id="share" disabled><svg viewBox="0 0 24 24"><path d="m10 14 4-4M9 8l3-3a5 5 0 0 1 7 7l-3 3M15 16l-3 3a5 5 0 0 1-7-7l3-3"/></svg>Copy link</button>
+        <button id="save" class="accent" disabled><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Save PNG</button>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <div>
+        <div class="label"><i></i>Columbia Glacier &nbsp;/&nbsp; Alaska</div>
+        <h1>Iceprint</h1>
+        <p>Trace a path across the glacier to see how the ice changed in 29 Landsat images.</p>
+      </div>
+      <div class="paths" role="group" aria-label="Starting path">
+        <button data-path="main" aria-pressed="true">Main branch</button>
+        <button data-path="west" aria-pressed="false">West branch</button>
+        <button data-path="across" aria-pressed="false">Cross section</button>
+      </div>
+    </section>
+
+    <p id="loading" role="status">Loading 29 Landsat scenes… If this stalls, open Iceprint through a web server.</p>
+    <noscript>Enable JavaScript to sample the Landsat images.</noscript>
+    <div id="lab" hidden>
+      <div class="panels">
+        <section class="panel">
+          <div class="bar">
+            <h2>Satellite view</h2>
+            <button id="reset"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 7"/></svg>Reset path</button>
+          </div>
+          <div id="map">
+            <img id="scene" width="720" height="480" alt="">
+            <svg viewBox="0 0 720 480" id="overlay" aria-hidden="true">
+              <polyline id="shadow"/><polyline id="line"/>
+            </svg>
+            <div id="handles"></div>
+            <i id="probe"></i>
+            <strong id="year"></strong>
+          </div>
+          <div class="transport">
+            <button id="play" aria-label="Play through years"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg></button>
+            <span>1986</span>
+            <input type="range" id="time" min="0" max="28" aria-label="Observation year">
+            <span>2024</span>
+          </div>
+          <p class="hint">Drag the white points to reshape the path. Tap the image to move the orange cursor.</p>
+        </section>
+
+        <section class="panel">
+          <div class="bar">
+            <h2>Time slices</h2>
+            <span class="legend"><i></i>Ice / snow <i></i>Water</span>
+          </div>
+          <div class="chart">
+            <div id="years" aria-hidden="true"></div>
+            <div id="plot" tabindex="0" role="group" aria-label="Time slices. Use up and down for year, left and right for distance.">
+              <canvas id="strips" width="720" height="29">A strip of pixels along the path for each year, oldest at the top.</canvas>
+              <div id="row"></div>
+              <div id="column"></div>
+              <i id="target"></i><i id="pin" hidden></i>
+            </div>
+          </div>
+          <div class="axis"><b>A</b><span>0 km</span><i></i><span id="length"></span><b>B</b></div>
+          <p class="hint">Each row follows A to B in one image. Drag across the rows to explore. Gaps between years vary.</p>
+        </section>
+      </div>
+
+      <section class="measure" aria-label="Compare positions">
+        <div class="reading">
+          <span class="label">Cursor · from A</span>
+          <strong id="reading" aria-live="polite"></strong>
+        </div>
+        <button id="mark"><svg viewBox="0 0 24 24"><path d="M12 21S4 13 4 9a8 8 0 1 1 16 0c0 4-8 12-8 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Pin reference</span></button>
+        <p id="result" aria-live="polite"></p>
+      </section>
+      <p id="notice" role="status"></p>
+    </div>
+
+    <details>
+      <summary>How to read an iceprint</summary>
+      <p>Try the main branch. Find the ice front in 1986, pin it, then slide to 2024 and tap the new front. Check the satellite view as you go. Floating ice can look like glacier ice, and shadows can look like water.</p>
+      <p>Each strip samples the nearest pixel along the path on a 720 × 480 false-colour NASA image. Bright cyan often means snow or ice, dark blue means open water, and green means vegetation. Printed labels also appear in the samples. The archive skips some years and spans different seasons and sensors.</p>
+      <p>Distances use the image scale bar (about 82 pixels per 5 km). The comparison measures separation along your path. Treat it as a visual estimate. It cannot establish ice flow, volume loss or an exact retreat rate. Editing the path clears your reference.</p>
+      <p>Keyboard controls — focus a white point and use the arrow keys to move it. On the chart use ↑ ↓ to change year and ← → to change position. Hold Shift for larger steps.</p>
+    </details>
+    <footer><span>NASA Earth Observatory · Jesse Allen and Robert Simmon · USGS Landsat</span>
+      <a href="https://science.nasa.gov/earth/earth-observatory/world-of-change/columbia-glacier/">View the source archive</a>
+    </footer>
+  </main>
+</body>
+</html>
